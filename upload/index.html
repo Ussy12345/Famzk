@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Famzk — Academic Learning Platform</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- LANDING PAGE -->
+<div id="page-landing" class="page active">
+  <nav class="land-nav">
+    <div class="land-logo">Famzk</div>
+    <div class="land-nav-actions">
+      <button class="btn btn-outline btn-sm" onclick="showAuth('login')">Log In</button>
+      <button class="btn btn-primary btn-sm" onclick="showAuth('signup')">Get Started</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-eyebrow">Academic Learning Platform · v1.0.0</div>
+    <h1 class="hero-title">Learn Smarter.<br/>Understand <em>Deeper.</em></h1>
+    <p class="hero-body">Famzk gives students instant access to scientific laws, definitions, formulas, and a full dictionary — everything you need in one focused tool.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="showAuth('signup')">Create Free Account</button>
+      <button class="btn btn-outline" onclick="showAuth('login')">Sign In</button>
+    </div>
+  </section>
+
+  <div class="hero-decoration">
+    <div class="hero-feat">
+      <div class="hero-feat-icon">⚖️</div>
+      <div class="hero-feat-title">Laws Library</div>
+      <div class="hero-feat-desc">Newton's, Hooke's, Boyle's, Charles', Avogadro's and 15+ more scientific laws with formulas and examples.</div>
+    </div>
+    <div class="hero-feat">
+      <div class="hero-feat-icon">📖</div>
+      <div class="hero-feat-title">Live Dictionary</div>
+      <div class="hero-feat-desc">Instant word lookup with definitions, phonetics, synonyms, antonyms and audio pronunciation.</div>
+    </div>
+    <div class="hero-feat">
+      <div class="hero-feat-icon">🎓</div>
+      <div class="hero-feat-title">Student Focused</div>
+      <div class="hero-feat-desc">Built for academic research — clean, distraction-free, and easy to use on any device.</div>
+    </div>
+  </div>
+
+  <footer class="land-footer">© 2026 Famzk Academic Platform · Version 1.0.0 · Metropolitan Schools</footer>
+</div>
+
+<!-- AUTH PAGE (REDESIGNED WITH SPEECHES) -->
+<div id="page-auth" class="page">
+  <div class="auth-left">
+    <div class="auth-left-bg"></div>
+    <div class="auth-left-content">
+      <div>
+        <div class="auth-brand-large">Famzk</div>
+        <div class="auth-school-badge">🏫 Metropolitan Schools</div>
+      </div>
+
+      <div class="auth-quote-container">
+        <!-- Speech 1 - Firdausi -->
+        <div class="auth-speech-card">
+          <div class="auth-speech-icon">📚</div>
+          <div class="auth-speech-text">"Education is the most powerful weapon which you can use to change the world. At Metropolitan Schools, we believe in empowering every student with knowledge."</div>
+          <div class="auth-speech-author">— Firdausi</div>
+          <div class="auth-speech-role">Co-Founder & Content Lead</div>
+        </div>
+
+        <!-- Speech 2 - Aisha -->
+        <div class="auth-speech-card">
+          <div class="auth-speech-icon">🔬</div>
+          <div class="auth-speech-text">"Science is not just about facts, it's about understanding the world around us. Famzk brings that understanding to every student's fingertips."</div>
+          <div class="auth-speech-author">— Aisha</div>
+          <div class="auth-speech-role">Co-Founder & Research Head</div>
+        </div>
+
+        <!-- Speech 3 - Munirat -->
+        <div class="auth-speech-card">
+          <div class="auth-speech-icon">🎨</div>
+          <div class="auth-speech-text">"Learning should be beautiful and intuitive. We designed Famzk to make every study session a pleasure, not a chore."</div>
+          <div class="auth-speech-author">— Munirat</div>
+          <div class="auth-speech-role">Co-Founder & UI/UX Designer</div>
+        </div>
+      </div>
+
+      <div class="auth-typing-container">
+        <div class="auth-typing-text" id="typingText">Metropolitan Schools Class of 2026</div>
+        <div class="auth-developer-credit">
+          Developed by <strong>Usman Shehu</strong> with founders <strong>Firdausi, Aisha, Munirat, Zarra, Khadija</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-right">
+    <div class="auth-box">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Log In</button>
+        <button class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Sign Up</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div class="auth-form active" id="form-login">
+        <h2 class="auth-heading">Welcome back</h2>
+        <p class="auth-sub">Sign in to continue your studies.</p>
+        <div class="alert alert-error" id="login-error"></div>
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" id="login-email" placeholder="you@example.com" />
+          <div class="field-error" id="login-email-err">Please enter a valid email.</div>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="login-pass" placeholder="Your password" />
+          <div class="field-error" id="login-pass-err">Password is required.</div>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="handleLogin()" style="margin-top:0.5rem">Sign In</button>
+        <div class="auth-footer">
+          Don't have an account? <a href="#" onclick="switchAuthTab('signup')">Sign up</a>
+        </div>
+      </div>
+
+      <!-- SIGNUP FORM -->
+      <div class="auth-form" id="form-signup">
+        <h2 class="auth-heading">Create account</h2>
+        <p class="auth-sub">Join thousands of students using Famzk.</p>
+        <div class="alert alert-error" id="signup-error"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+          <div class="field">
+            <label>First Name</label>
+            <input type="text" id="signup-fname" placeholder="John" />
+            <div class="field-error" id="signup-fname-err">Required.</div>
+          </div>
+          <div class="field">
+            <label>Last Name</label>
+            <input type="text" id="signup-lname" placeholder="Doe" />
+            <div class="field-error" id="signup-lname-err">Required.</div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" id="signup-email" placeholder="you@example.com" />
+          <div class="field-error" id="signup-email-err">Enter a valid email.</div>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="signup-pass" placeholder="Min. 6 characters" />
+          <div class="field-error" id="signup-pass-err">At least 6 characters.</div>
+        </div>
+        <div class="field">
+          <label>Confirm Password</label>
+          <input type="password" id="signup-pass2" placeholder="Repeat password" />
+          <div class="field-error" id="signup-pass2-err">Passwords don't match.</div>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="handleSignup()" style="margin-top:0.5rem">Create Account</button>
+        <div class="auth-footer">
+          Already have an account? <a href="#" onclick="switchAuthTab('login')">Log in</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ONBOARDING PAGE -->
+<div id="page-onboard" class="page">
+  <div class="ob-wrap">
+    <div class="ob-card">
+      <div class="ob-progress">
+        <div class="ob-prog-dot done" id="prog-0"></div>
+        <div class="ob-prog-dot" id="prog-1"></div>
+        <div class="ob-prog-dot" id="prog-2"></div>
+      </div>
+
+      <!-- Step 1 -->
+      <div class="ob-step-wrap active" id="ob-step-0">
+        <div class="ob-step-icon">🎉</div>
+        <div class="ob-step-title" id="ob-welcome-title">Welcome to Famzk!</div>
+        <div class="ob-step-desc">Your all-in-one academic research platform is ready. Let's take a quick tour of what you can do here.</div>
+        <div style="display:flex;flex-direction:column;gap:0.6rem;margin-bottom:0.5rem;">
+          <div class="hero-feat" style="text-align:left;padding:0.85rem 1rem;">
+            <strong style="font-size:0.88rem;color:var(--navy);">⚖️ Laws Library</strong>
+            <span style="font-size:0.82rem;color:var(--ink3);margin-left:0.5rem;">20+ scientific laws with full details</span>
+          </div>
+          <div class="hero-feat" style="text-align:left;padding:0.85rem 1rem;">
+            <strong style="font-size:0.88rem;color:var(--navy);">📖 Dictionary</strong>
+            <span style="font-size:0.82rem;color:var(--ink3);margin-left:0.5rem;">Live word search with synonyms &amp; antonyms</span>
+          </div>
+          <div class="hero-feat" style="text-align:left;padding:0.85rem 1rem;">
+            <strong style="font-size:0.88rem;color:var(--navy);">👤 Your Profile</strong>
+            <span style="font-size:0.82rem;color:var(--ink3);margin-left:0.5rem;">Track your searches and manage your account</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="ob-step-wrap" id="ob-step-1">
+        <div class="ob-step-icon">📚</div>
+        <div class="ob-step-title">What do you study?</div>
+        <div class="ob-step-desc">Select your subjects so we can highlight the most relevant laws for you.</div>
+        <div class="subject-grid">
+          <div class="subject-chip" onclick="toggleSubject(this)">Physics</div>
+          <div class="subject-chip" onclick="toggleSubject(this)">Chemistry</div>
+          <div class="subject-chip" onclick="toggleSubject(this)">Biology</div>
+          <div class="subject-chip" onclick="toggleSubject(this)">Mathematics</div>
+          <div class="subject-chip" onclick="toggleSubject(this)">Earth Science</div>
+          <div class="subject-chip" onclick="toggleSubject(this)">Engineering</div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="ob-step-wrap" id="ob-step-2">
+        <div class="ob-step-icon">✅</div>
+        <div class="ob-step-title">You're all set!</div>
+        <div class="ob-step-desc">Famzk is ready. Start by searching for a word in the dictionary or explore the Laws Library — your knowledge journey begins now.</div>
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:0.85rem;padding:1.1rem 1.25rem;font-size:0.87rem;color:var(--ink2);line-height:1.65;">
+          💡 <strong>Tip:</strong> Use the navigation bar at the top to switch between the Dictionary, Laws Library, your Profile, and Settings at any time.
+        </div>
+      </div>
+
+      <div class="ob-nav">
+        <div class="ob-step-num" id="ob-step-label">Step 1 of 3</div>
+        <div style="display:flex;gap:0.5rem;">
+          <button class="btn btn-outline btn-sm" id="ob-back" onclick="obBack()" style="display:none;">← Back</button>
+          <button class="btn btn-primary btn-sm" id="ob-next" onclick="obNext()">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP SHELL -->
+<div id="page-app" class="page">
+  <!-- Sticky nav -->
+  <nav class="app-nav">
+    <div class="nav-logo" onclick="navTo('home')">Famzk</div>
+    <div class="nav-links" id="navLinks">
+      <button class="nav-link active" id="nav-home"   onclick="navTo('home')">Home</button>
+      <button class="nav-link"        id="nav-dict"   onclick="navTo('dict')">Dictionary</button>
+      <button class="nav-link"        id="nav-laws"   onclick="navTo('laws')">Laws</button>
+      <button class="nav-link"        id="nav-about"  onclick="navTo('about')">About</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:0.5rem;">
+      <div class="nav-avatar" id="navAvatar" onclick="navTo('profile')" title="Profile">U</div>
+      <button class="nav-hamburger" onclick="toggleMobileMenu()">☰</button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" style="display:none;background:var(--surface);border-bottom:1px solid var(--border);padding:0.75rem 1.25rem;flex-direction:column;gap:0.3rem;flex-shrink:0;">
+    <button class="nav-link" style="text-align:left;width:100%;" onclick="navTo('home');closeMobileMenu()">Home</button>
+    <button class="nav-link" style="text-align:left;width:100%;" onclick="navTo('dict');closeMobileMenu()">Dictionary</button>
+    <button class="nav-link" style="text-align:left;width:100%;" onclick="navTo('laws');closeMobileMenu()">Laws Library</button>
+    <button class="nav-link" style="text-align:left;width:100%;" onclick="navTo('profile');closeMobileMenu()">Profile</button>
+    <button class="nav-link" style="text-align:left;width:100%;" onclick="navTo('settings');closeMobileMenu()">Settings</button>
+    <button class="nav-link" style="text-align:left;width:100%;" onclick="navTo('about');closeMobileMenu()">About</button>
+    <button class="nav-link" style="text-align:left;width:100%;color:var(--red);" onclick="handleLogout()">Log Out</button>
+  </div>
+
+  <!-- Scrollable content area -->
+  <div id="app-scroll">
+    <!-- HOME / DASHBOARD -->
+    <div class="app-subpage" id="sub-home">
+      <div class="app-body">
+        <div class="dash-greeting">
+          <div class="dash-greeting-bg"></div>
+          <div class="dash-greeting-title" id="dash-title">Good morning, Student 👋</div>
+          <div class="dash-greeting-sub">What would you like to learn today?</div>
+        </div>
+        <div class="dash-grid">
+          <div class="dash-card" onclick="navTo('dict')">
+            <div class="dash-card-icon">📖</div>
+            <div class="dash-card-title">Dictionary</div>
+            <div class="dash-card-desc">Search any word for meaning, synonyms &amp; pronunciation</div>
+          </div>
+          <div class="dash-card" onclick="navTo('laws')">
+            <div class="dash-card-icon">⚖️</div>
+            <div class="dash-card-title">Laws Library</div>
+            <div class="dash-card-desc">Explore Newton's, Boyle's, Charles' and 15+ more laws</div>
+          </div>
+          <div class="dash-card" onclick="navTo('profile')">
+            <div class="dash-card-icon">👤</div>
+            <div class="dash-card-title">My Profile</div>
+            <div class="dash-card-desc">View your account details and search history</div>
+          </div>
+          <div class="dash-card" onclick="navTo('settings')">
+            <div class="dash-card-icon">⚙️</div>
+            <div class="dash-card-title">Settings</div>
+            <div class="dash-card-desc">Customize your Famzk experience</div>
+          </div>
+          <div class="dash-card" onclick="navTo('about')">
+            <div class="dash-card-icon">ℹ️</div>
+            <div class="dash-card-title">About Famzk</div>
+            <div class="dash-card-desc">Version info, changelog and mission</div>
+          </div>
+        </div>
+
+        <div class="section-title">Quick Law Reference</div>
+        <div class="section-sub">Tap any law to learn more</div>
+        <div class="laws-grid" id="dash-quick-laws"></div>
+      </div>
+    </div>
+
+    <!-- DICTIONARY -->
+    <div class="app-subpage" id="sub-dict" style="display:none;">
+      <div class="app-body">
+        <div class="section-title">Dictionary</div>
+        <div class="section-sub">Search any English word for its full definition.</div>
+        <div class="dict-search">
+          <span class="dict-search-icon">🔍</span>
+          <input id="dictInput" type="text" placeholder="Search a word…" autocomplete="off" />
+          <button class="dict-search-btn" id="dictBtn">Search</button>
+        </div>
+        <div id="dictRecent" class="dict-recent" style="display:none;">
+          <div class="section-eyebrow" style="font-family:var(--mono);font-size:0.63rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink4);margin-bottom:0.5rem;">Recent</div>
+          <div class="dict-chips" id="dictRecentChips"></div>
+        </div>
+        <div id="dictResult"></div>
+      </div>
+    </div>
+
+    <!-- LAWS -->
+    <div class="app-subpage" id="sub-laws" style="display:none;">
+      <div class="app-body">
+        <div class="section-title">Laws Library</div>
+        <div class="section-sub">Scientific laws across Physics, Chemistry, Biology and more.</div>
+        <div class="laws-search">
+          <span class="laws-search-icon">🔍</span>
+          <input type="text" id="lawSearch" placeholder="Search laws…" oninput="filterLaws()" />
+        </div>
+        <div class="laws-filter" id="lawFilters"></div>
+        <div class="laws-grid" id="lawsGrid"></div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="app-subpage" id="sub-profile" style="display:none;">
+      <div class="app-body">
+        <div class="profile-header">
+          <div class="profile-header-bg"></div>
+          <div class="profile-avatar-large" id="profile-avatar-lg">U</div>
+          <div class="profile-info">
+            <div class="profile-name" id="profile-fullname">Student Name</div>
+            <div class="profile-email" id="profile-email-disp">student@example.com</div>
+            <div class="profile-meta">
+              <span class="profile-tag">🎓 Student</span>
+              <span class="profile-tag" id="profile-join">Joined 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-stats">
+          <div class="stat-card">
+            <div class="stat-num" id="stat-words">0</div>
+            <div class="stat-label">Words Searched</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="stat-laws">0</div>
+            <div class="stat-label">Laws Viewed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">20+</div>
+            <div class="stat-label">Laws Available</div>
+          </div>
+        </div>
+
+        <div class="profile-section-card">
+          <div class="profile-section-title">Account Information</div>
+          <div class="profile-row">
+            <span class="profile-row-label">Full Name</span>
+            <span class="profile-row-val" id="pr-name">—</span>
+          </div>
+          <div class="profile-row">
+            <span class="profile-row-label">Email</span>
+            <span class="profile-row-val" id="pr-email">—</span>
+          </div>
+          <div class="profile-row">
+            <span class="profile-row-label">Account Type</span>
+            <span class="profile-row-val"><span class="badge badge-navy">Student</span></span>
+          </div>
+          <div class="profile-row">
+            <span class="profile-row-label">Platform Version</span>
+            <span class="profile-row-val">v1.0.0</span>
+          </div>
+        </div>
+
+        <div class="profile-section-card">
+          <div class="profile-section-title">Recent Word Searches</div>
+          <div id="profile-recent-words" style="font-size:0.88rem;color:var(--ink3);">No words searched yet.</div>
+        </div>
+
+        <button class="btn btn-danger btn-full" onclick="handleLogout()" style="margin-top:0.5rem;">Log Out</button>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="app-subpage" id="sub-settings" style="display:none;">
+      <div class="app-body">
+        <div class="section-title">Settings</div>
+        <div class="section-sub">Manage your Famzk preferences.</div>
+
+        <div class="settings-group">
+          <div class="settings-group-title">Account</div>
+          <div class="settings-row">
+            <div class="settings-row-left">
+              <div class="settings-row-label">Full Name</div>
+              <div class="settings-row-desc" id="setting-name-disp">—</div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="editName()">Edit</button>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-left">
+              <div class="settings-row-label">Email</div>
+              <div class="settings-row-desc" id="setting-email-disp">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title">Preferences</div>
+          <div class="settings-row">
+            <div class="settings-row-left">
+              <div class="settings-row-label">Show phonetics in Dictionary</div>
+              <div class="settings-row-desc">Display IPA pronunciation notation</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="pref-phonetics" checked /><span class="toggle-track"></span></label>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-left">
+              <div class="settings-row-label">Show example sentences</div>
+              <div class="settings-row-desc">Display usage examples in definitions</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="pref-examples" checked /><span class="toggle-track"></span></label>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-left">
+              <div class="settings-row-label">Compact law cards</div>
+              <div class="settings-row-desc">Show shorter descriptions in the Laws Library</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="pref-compact" /><span class="toggle-track"></span></label>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title">App Info</div>
+          <div class="settings-row">
+            <div class="settings-row-left">
+              <div class="settings-row-label">Version</div>
+            </div>
+            <span class="version-badge">v1.0.0</span>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-left">
+              <div class="settings-row-label">Release Date</div>
+            </div>
+            <span class="version-badge">February 22, 2026</span>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-left">
+              <div class="settings-row-label">Dictionary API</div>
+            </div>
+            <span class="version-badge">Free Dictionary API</span>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title">Danger Zone</div>
+          <div class="settings-row">
+            <div class="settings-row-left">
+              <div class="settings-row-label">Clear search history</div>
+              <div class="settings-row-desc">Remove all recent word searches</div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="clearHistory()" style="color:var(--red);border-color:rgba(200,64,64,0.4);">Clear</button>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-left">
+              <div class="settings-row-label">Log out</div>
+              <div class="settings-row-desc">Sign out of your account</div>
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="handleLogout()">Log Out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT (UPDATED WITH ALL NAMES) -->
+    <div class="app-subpage" id="sub-about" style="display:none;">
+      <div class="app-body">
+        <div class="about-hero">
+          <div class="about-hero-bg"></div>
+          <div class="about-logo">Famzk</div>
+          <div class="about-tagline">Academic Learning Platform for Students</div>
+          <div class="about-version-row">
+            <span class="badge" style="background:rgba(255,255,255,0.15);color:#fff;">Version 1.0.0</span>
+            <span class="badge" style="background:rgba(200,137,58,0.3);color:var(--accent2);">Stable Release</span>
+            <span class="badge" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.7);">Feb 22, 2026</span>
+          </div>
+        </div>
+
+        <div class="about-laws-count" style="margin-bottom:2rem;">
+          <div>
+            <div class="about-laws-num">20+</div>
+            <div class="about-laws-label">Scientific Laws in the Library</div>
+          </div>
+          <div style="font-size:0.88rem;opacity:0.7;line-height:1.7;">
+            Covering Physics, Chemistry, Biology, Thermodynamics and more — each with formula, explanation and real-world examples.
+          </div>
+        </div>
+
+        <!-- Founders Section -->
+        <div class="section-title">Meet the Founders</div>
+        <div class="section-sub">The brilliant minds behind Famzk</div>
+        
+        <div class="founders-grid">
+          <div class="founder-card">
+            <div class="founder-avatar">F</div>
+            <div class="founder-name">Firdausi</div>
+            <div class="founder-role">Co-Founder & Content Lead</div>
+            <div class="founder-school">Metropolitan Schools</div>
+          </div>
+          <div class="founder-card">
+            <div class="founder-avatar">A</div>
+            <div class="founder-name">Aisha</div>
+            <div class="founder-role">Co-Founder & Research Head</div>
+            <div class="founder-school">Metropolitan Schools</div>
+          </div>
+          <div class="founder-card">
+            <div class="founder-avatar">M</div>
+            <div class="founder-name">Munirat</div>
+            <div class="founder-role">Co-Founder & UI/UX Designer</div>
+            <div class="founder-school">Metropolitan Schools</div>
+          </div>
+          <div class="founder-card">
+            <div class="founder-avatar">Z</div>
+            <div class="founder-name">Zarra</div>
+            <div class="founder-role">Co-Founder & QA Specialist</div>
+            <div class="founder-school">Metropolitan Schools</div>
+          </div>
+          <div class="founder-card">
+            <div class="founder-avatar">K</div>
+            <div class="founder-name">Khadija</div>
+            <div class="founder-role">Co-Founder & Documentation</div>
+            <div class="founder-school">Metropolitan Schools</div>
+          </div>
+        </div>
+
+        <!-- Developer Spotlight -->
+        <div class="section-title">Lead Developer</div>
+        <div class="developer-spotlight">
+          <div class="developer-avatar-large">U</div>
+          <div>
+            <h3 style="font-family:var(--serif); font-size:1.3rem; color:var(--navy); margin-bottom:0.25rem;">Usman Shehu</h3>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.5rem;">
+              <span class="school-badge">🎓 Student at Metropolitan Schools</span>
+              <span class="school-badge">💻 Full-Stack Developer</span>
+            </div>
+            <p style="color:var(--ink2); font-size:0.9rem; line-height:1.7;">
+              Usman is the technical powerhouse behind Famzk. A dedicated student at Metropolitan Schools, 
+              he single-handedly architected and developed the entire platform — from the authentication system 
+              to the laws library and dictionary integration. His passion for making education accessible and 
+              his exceptional coding skills have brought this vision to life.
+            </p>
+            <div class="developer-quote">
+              "I believe every student deserves access to quality learning tools. Famzk is my contribution 
+              to that vision — built by students, for students. Special thanks to Firdausi, Aisha, Munirat, 
+              Zarra, and Khadija for their invaluable support and collaboration. Together, we're making 
+              learning smarter at Metropolitan Schools and beyond."
+            </div>
+          </div>
+        </div>
+
+        <!-- Complete Team Credits -->
+        <div class="team-credits">
+          <h4>🎓 The Metropolitan Schools Team</h4>
+          <div class="team-names">
+            <span class="team-name-tag highlight">Usman Shehu (Developer)</span>
+            <span class="team-name-tag">Firdausi</span>
+            <span class="team-name-tag">Aisha</span>
+            <span class="team-name-tag">Munirat</span>
+            <span class="team-name-tag">Zarra</span>
+            <span class="team-name-tag">Khadija</span>
+          </div>
+          <p style="margin-top:1rem; font-size:0.8rem; color:var(--ink3);">
+            Class of 2026 · Metropolitan Schools · Building the future of education
+          </p>
+        </div>
+
+        <div class="about-grid" style="margin-bottom:2rem;">
+          <div class="about-card">
+            <div class="about-card-icon">⚖️</div>
+            <div class="about-card-title">Laws Library</div>
+            <div class="about-card-desc">20+ laws including Newton's 3 laws, Boyle's, Charles', Avogadro's, Hooke's, Ohm's, Faraday's and more.</div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">📖</div>
+            <div class="about-card-title">Live Dictionary</div>
+            <div class="about-card-desc">Powered by the Free Dictionary API. Real-time definitions, phonetics, synonyms and antonyms.</div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">🔐</div>
+            <div class="about-card-title">Secure Auth</div>
+            <div class="about-card-desc">Sign up and log in with full form validation. Your session is stored securely in-browser.</div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">📱</div>
+            <div class="about-card-title">Fully Responsive</div>
+            <div class="about-card-desc">Works seamlessly on phones, tablets and desktops with an adaptive layout.</div>
+          </div>
+        </div>
+
+        <div class="section-title" style="margin-bottom:0.5rem;">Changelog</div>
+        <div class="section-sub" style="margin-bottom:1rem;">What's new in each version</div>
+        <div class="about-changelog">
+          <div class="changelog-row"><div class="changelog-ver">v1.0.0</div><div class="changelog-desc"><strong>Initial Release</strong> — February 22, 2026. Launched by <strong>Usman Shehu</strong> with founders <strong>Firdausi, Aisha, Munirat, Zarra, and Khadija</strong> from Metropolitan Schools. Features include Laws Library with 20+ scientific laws, Dictionary API integration, user authentication, onboarding flow, profile management, and responsive design.</div></div>
+        </div>
+        
+        <div style="text-align:center; margin-top:2rem; padding:1rem; border-top:1px solid var(--border); color:var(--ink3); font-size:0.8rem;">
+          🏫 Metropolitan Schools · Class of 2026 · Built with ❤️ by students, for students
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LAW MODAL -->
+<div class="law-modal-overlay" id="lawModal">
+  <div class="law-modal" id="lawModalContent">
+    <div class="law-modal-head">
+      <div>
+        <div style="font-size:0.72rem;font-family:var(--mono);color:var(--ink3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;" id="modal-field"></div>
+        <div class="law-modal-title" id="modal-title"></div>
+      </div>
+      <button class="law-modal-close" onclick="closeLawModal()">✕</button>
+    </div>
+    <div class="law-modal-body">
+      <div class="law-modal-section">Formula</div>
+      <div class="law-modal-formula" id="modal-formula"></div>
+      <div class="law-modal-section">Description</div>
+      <div class="law-modal-text" id="modal-desc"></div>
+      <div class="law-modal-section">Variables</div>
+      <div class="law-modal-text" id="modal-vars"></div>
+      <div class="law-modal-section">Real-World Examples</div>
+      <div class="law-modal-examples" id="modal-examples"></div>
+    </div>
+  </div>
+</div>
+
+<script src="script/script.js"></script>
+</body>
+</html>
